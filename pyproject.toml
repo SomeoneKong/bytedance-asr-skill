@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bytedance-asr"
+version = "0.1.0"
+description = "CLI for ByteDance Volcengine Doubao Seed-ASR 2.0 (audio file -> text)"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+]
+
+[project.scripts]
+bytedance-asr = "bytedance_asr.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
